@@ -74,11 +74,27 @@ function seasonCalendar() {
 
 function cleanHome() {
   const isEn = typeof currentLang !== 'undefined' && currentLang === 'en';
+  const projectQr = qrcode(0, 'M');
+  projectQr.addData('https://chambachdang.vercel.app/');
+  projectQr.make();
+  const qrImage = projectQr.createDataURL(12);
+  const qrLabel = isEn ? 'Scan to open Chạm Bạch Đằng' : 'Quét để mở Chạm Bạch Đằng';
   return `
     <!-- Hero Section -->
     <section class="hero">
       <div>
-        <div class="eyebrow">${isEn ? 'Bach Dang · Cao Bang' : 'Bạch Đằng · Cao Bằng'}</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <div class="eyebrow">${isEn ? 'Bach Dang · Cao Bang' : 'Bạch Đằng · Cao Bằng'}</div>
+          <button type="button" popovertarget="project-qr" style="padding:0;border:0;background:white;cursor:zoom-in;flex:none">
+            <img src="${qrImage}" alt="${qrLabel}" style="display:block;width:clamp(108px,32vw,164px);height:auto">
+          </button>
+        </div>
+        <div id="project-qr" popover style="margin:auto;padding:12px;border:0;border-radius:14px;background:white;color:#064e3b;text-align:center">
+          <button type="button" popovertarget="project-qr" popovertargetaction="hide" style="border:0;background:white;color:inherit;cursor:zoom-out;padding:0">
+            <img src="${qrImage}" alt="${qrLabel}" style="display:block;width:min(84vw,72vh,520px);height:auto">
+            ${qrLabel} · ×
+          </button>
+        </div>
         <h1>${isEn ? 'To the realm of green tea,<br><em>sweet pineapple season.</em>' : 'Về miền chè xanh,<br><em>mùa dứa ngọt.</em>'}</h1>
         <p>
           ${isEn 
